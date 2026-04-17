@@ -139,6 +139,34 @@
     border-color: rgba(173,198,255,0.3);
   }
 
+  /* ── Grain texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    mix-blend-mode: overlay;
+  }
+
+  /* ── Inline validation error ── */
+  .calc-error {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 12px 16px;
+    margin-top: 8px;
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.15);
+    border-radius: 8px;
+    text-align: center;
+    animation: slideUp 0.3s ease;
+  }
+
   /* ── Input underline ── */
   .calc-input-line {
     background: transparent;
@@ -218,7 +246,7 @@
       <a href="#results"     class="nav-link text-on-surface-variant">Results</a>
     </div>
 
-    <a href="#contact" class="hidden md:inline-block bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-bold rounded-full px-6 py-2.5 hover:opacity-90 transition-opacity tracking-widest uppercase glow-blue">
+    <a href="#contact" class="hidden md:inline-block bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-bold rounded-full px-6 py-2.5 hover:brightness-110 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 tracking-widest uppercase glow-blue">
       Get Started
     </a>
 
@@ -230,12 +258,12 @@
 
   <!-- Mobile menu -->
   <div id="mobile-menu">
-    <div class="px-6 pt-2 pb-6 flex flex-col gap-4 border-t border-white/5">
-      <a href="#programs"    class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors" onclick="closeMobileMenu()">Programs</a>
-      <a href="#methodology" class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors" onclick="closeMobileMenu()">Methodology</a>
-      <a href="#calculator"  class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors" onclick="closeMobileMenu()">Calculator</a>
-      <a href="#results"     class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors" onclick="closeMobileMenu()">Results</a>
-      <a href="#contact"     class="mt-2 text-center bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-bold rounded-full px-6 py-3 hover:opacity-90 transition-opacity tracking-widest uppercase" onclick="closeMobileMenu()">Get Started</a>
+    <div class="px-6 pt-2 pb-6 flex flex-col gap-1 border-t border-white/5">
+      <a href="#programs"    class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors py-3" onclick="closeMobileMenu()">Programs</a>
+      <a href="#methodology" class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors py-3" onclick="closeMobileMenu()">Methodology</a>
+      <a href="#calculator"  class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors py-3" onclick="closeMobileMenu()">Calculator</a>
+      <a href="#results"     class="font-label text-sm text-on-surface-variant tracking-widest uppercase hover:text-primary transition-colors py-3" onclick="closeMobileMenu()">Results</a>
+      <a href="#contact"     class="mt-3 text-center bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-bold rounded-full px-6 py-3.5 hover:brightness-110 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 tracking-widest uppercase" onclick="closeMobileMenu()">Get Started</a>
     </div>
   </div>
 </nav>
@@ -249,9 +277,9 @@
   <!-- Background image + overlays -->
   <div class="absolute inset-0 z-0">
     <img
-      alt="Monochromatic high-contrast athlete in a minimalist clinical setting"
-      class="w-full h-full object-cover opacity-25 mix-blend-luminosity"
-      src="https://lh3.googleusercontent.com/aida/ADBb0ujeD5jun7rA40x2qvYmFCHA_Mf4gx6xPiLj7G0HDwMvEUpyHFxkvPJCkAYx-MQoqnBXSyYkJpR5TCHw0UjknLFuyZBacGyO9Rih3JV9JLZDgbnZci_TSWTyYg7UeTM223AFq77t68mZ-B0DpvxHCi8ZwQGhluuJ2xF_gLEtrX6momfVn1Y1XaC2FsyueY8FwiG4kDOyAV8Kfkl4gg8BvCn2GVwP97pGfBAEDeMb6sg5FvhyvZUobE9NLBeAxe6HgiOfW2_54LEKqxg"
+      alt="Kettlebell and chain in dark gym setting"
+      class="w-full h-full object-cover opacity-30"
+      src="img/hero-bg.jpg"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-transparent"></div>
     <div class="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[140px] pointer-events-none"></div>
@@ -266,27 +294,43 @@
         Accepting new clients · Sweden &amp; Online
       </div>
 
-      <h1 class="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9]">
+      <h1 class="font-headline text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9]">
         BUILT<br/>DIFFERENT.<br/>
         <span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">
-          COACHED<br/>BY SCIENCE.
+          COACHED<br class="hidden md:inline"/>BY SCIENCE.
         </span>
       </h1>
 
       <p class="font-body text-lg md:text-xl text-on-surface-variant leading-relaxed max-w-lg">
-        Science-based coaching for people who are serious about real, lasting results.
-        No templates. No guesswork. Precision methodology built on neuroscience and elite athletic performance.
+        Coaching built on neuroscience and elite sport, not trends and templates.
+        For people who want results they can measure.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
         <a href="#contact"
-           class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-bold rounded-full px-8 py-4 hover:opacity-90 transition-opacity tracking-widest uppercase glow-blue text-center">
+           class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-bold rounded-full px-8 py-4 hover:brightness-110 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 tracking-widest uppercase glow-blue text-center">
           Book a Free Consultation
         </a>
         <a href="#programs"
-           class="border border-outline-variant/25 text-primary rounded-full px-8 py-4 font-label text-sm hover:bg-surface-container transition-colors tracking-widest uppercase text-center">
-          See Services
+           class="border border-outline-variant/25 text-primary rounded-full px-8 py-4 font-label text-sm hover:bg-surface-container hover:border-primary/30 transition-all duration-200 tracking-widest uppercase text-center">
+          See Programs
         </a>
+      </div>
+    </div>
+
+    <!-- Mobile-only compact stats -->
+    <div class="flex md:hidden gap-3 justify-center mt-2">
+      <div class="bg-surface-container border border-outline-variant/15 rounded-lg px-4 py-2.5 text-center">
+        <div class="font-headline text-lg text-primary font-extrabold">47+</div>
+        <div class="font-body text-xs text-on-surface-variant">Clients</div>
+      </div>
+      <div class="bg-surface-container border border-outline-variant/15 rounded-lg px-4 py-2.5 text-center">
+        <div class="font-headline text-lg text-secondary font-extrabold">94%</div>
+        <div class="font-body text-xs text-on-surface-variant">Retention</div>
+      </div>
+      <div class="bg-surface-container border border-outline-variant/15 rounded-lg px-4 py-2.5 text-center">
+        <div class="font-headline text-lg text-primary font-extrabold">5★</div>
+        <div class="font-body text-xs text-on-surface-variant">Rating</div>
       </div>
     </div>
 
@@ -352,25 +396,21 @@
 ════════════════════════════════════════════ -->
 <div class="py-5 bg-surface-container-lowest border-y border-outline-variant/8">
   <div class="max-w-5xl mx-auto px-6 flex flex-wrap justify-center gap-6 md:gap-16">
-    <div class="flex items-center gap-2.5 opacity-65">
-      <span class="material-symbols-outlined text-primary text-lg">group</span>
-      <span class="font-label text-xs tracking-widest uppercase text-white">47 Clients Coached</span>
-    </div>
-    <div class="flex items-center gap-2.5 opacity-65">
-      <span class="material-symbols-outlined text-secondary text-lg">star</span>
-      <span class="font-label text-xs tracking-widest uppercase text-white">5★ Rated</span>
-    </div>
-    <div class="flex items-center gap-2.5 opacity-65">
+    <div class="flex items-center gap-2.5">
       <span class="material-symbols-outlined text-primary text-lg">sports_rugby</span>
-      <span class="font-label text-xs tracking-widest uppercase text-white">Former Rugby Player</span>
+      <span class="font-label text-xs tracking-widest uppercase text-on-surface-variant">Former Rugby Player</span>
     </div>
-    <div class="flex items-center gap-2.5 opacity-65">
+    <div class="flex items-center gap-2.5">
       <span class="material-symbols-outlined text-secondary text-lg">neurology</span>
-      <span class="font-label text-xs tracking-widest uppercase text-white">Neuroscience Background</span>
+      <span class="font-label text-xs tracking-widest uppercase text-on-surface-variant">Neuroscience Background</span>
     </div>
-    <div class="flex items-center gap-2.5 opacity-65">
+    <div class="flex items-center gap-2.5">
       <span class="material-symbols-outlined text-primary text-lg">public</span>
-      <span class="font-label text-xs tracking-widest uppercase text-white">NZ · Sweden · Online</span>
+      <span class="font-label text-xs tracking-widest uppercase text-on-surface-variant">NZ · Sweden · Online</span>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-secondary text-lg">verified</span>
+      <span class="font-label text-xs tracking-widest uppercase text-on-surface-variant">Science-Based Methods</span>
     </div>
   </div>
 </div>
@@ -386,9 +426,9 @@
     <div class="relative aspect-[4/5] rounded-xl overflow-hidden group fade-in">
       <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/20 to-transparent z-10"></div>
       <img
-        alt="Sean Nygren — personal trainer and performance coach"
+        alt="Athlete preparing for barbell lift in dark gym"
         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        src="https://lh3.googleusercontent.com/aida/ADBb0uhHzO-CgW-92PY--tRfdg_7Zn142GBcbqjIofrBgbQDIZEE8rm1-2iHp7yHa_OMCmMwx_Mt2gwq0BYlJhOyiKvaswYdzVb72AJ38uRRMDqwR130OCn8vraAFSCvefst1BYtR6rq5GhdBDt2adVtwv5RDMW3hUuD3MnvCBVS9WqNzKmzlzAcZ9tz1FFwA6o9AIIqKZlzWsg7UqU6YowhwzzMnpNhZkEMcCFqYO1Whd9x_SrDgOhAgU009F0vLnySN5H13GWZK29WHLI"
+        src="img/methodology.jpg"
       />
       <div class="absolute bottom-6 left-6 z-20">
         <div class="glass-panel p-4 rounded-xl border border-outline-variant/12 inline-block">
@@ -403,12 +443,14 @@
     <div class="space-y-8 fade-in fade-in-delay-1">
       <div>
         <span class="inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label text-xs rounded-sm mb-5 tracking-widest uppercase">The Methodology</span>
-        <h2 class="font-headline text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9]">
+        <h2 class="font-headline text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9]">
           From Pitch<br/>to Precision.
         </h2>
       </div>
 
       <div class="space-y-5 font-body text-on-surface-variant leading-relaxed">
+        <p>I didn't start in a gym — I started on a rugby pitch in New Zealand, where performance was the only thing that mattered. When injuries forced me to understand why bodies break down, I studied neurology. That changed everything.</p>
+        <p>Most coaches program for muscles. I program for your nervous system — because that's what actually drives adaptation, recovery, and long-term results.</p>
       </div>
 
       <!-- Four pillars grid -->
@@ -451,12 +493,12 @@
   <div class="max-w-7xl mx-auto px-6">
 
     <div class="max-w-2xl mb-20 fade-in">
-      <span class="inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label text-xs rounded-sm mb-5 tracking-widest uppercase">Clinical Protocols</span>
-      <h2 class="font-headline text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9] mb-5">
-        Select Your Tier.
+      <span class="inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label text-xs rounded-sm mb-5 tracking-widest uppercase">Coaching Programs</span>
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9] mb-5">
+        Find Your Level.
       </h2>
       <p class="font-body text-on-surface-variant text-lg leading-relaxed">
-        Each protocol is built for a specific level of commitment and access.
+        Every program is built for a specific level of commitment and access.
         All tiers include personalised programming — no generic plans ever leave this gym.
       </p>
     </div>
@@ -492,7 +534,7 @@
           </li>
         </ul>
         <a href="#contact" class="w-full text-center py-3 border border-outline-variant/25 text-primary font-label text-xs rounded-full hover:bg-surface-container transition-colors tracking-widest uppercase block">
-          Apply Now
+          Book a Session
         </a>
       </div>
 
@@ -529,8 +571,8 @@
             <span class="material-symbols-outlined text-primary text-base mt-px flex-shrink-0">check_circle</span>Progress photo analysis
           </li>
         </ul>
-        <a href="#contact" class="w-full text-center py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-bold rounded-full hover:opacity-90 transition-opacity tracking-widest uppercase block">
-          Apply Now
+        <a href="#contact" class="w-full text-center py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-xs font-bold rounded-full hover:brightness-110 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 tracking-widest uppercase block">
+          Start Online Coaching
         </a>
       </div>
 
@@ -566,7 +608,7 @@
           </li>
         </ul>
         <a href="#contact" class="w-full text-center py-3 border border-outline-variant/25 text-secondary font-label text-xs rounded-full hover:bg-surface-container transition-colors tracking-widest uppercase block">
-          Apply Now
+          Apply for Elite
         </a>
       </div>
     </div>
@@ -589,7 +631,7 @@
 
     <div class="max-w-2xl mb-16 fade-in">
       <span class="inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label text-xs rounded-sm mb-5 tracking-widest uppercase">Performance Tool</span>
-      <h2 class="font-headline text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9] mb-5">
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9] mb-5">
         Know Your Numbers.
       </h2>
       <p class="font-body text-on-surface-variant text-lg leading-relaxed">
@@ -692,7 +734,7 @@
         <!-- Goal pills -->
         <div>
           <label class="font-label text-xs text-on-surface-variant tracking-widest uppercase block mb-3">Primary Goal</label>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button id="goal-fatLoss"
               class="calc-pill pill-active-blue py-3 rounded-lg border border-outline-variant/20 font-label text-xs tracking-widest uppercase"
               onclick="selectGoal('fatLoss')">Fat Loss</button>
@@ -707,7 +749,7 @@
 
         <!-- Submit -->
         <button onclick="runCalculator()"
-          class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold uppercase tracking-widest rounded-full hover:opacity-90 transition-opacity glow-blue">
+          class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold uppercase tracking-widest rounded-full hover:brightness-110 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 glow-blue">
           Calculate My Numbers
         </button>
       </div>
@@ -806,7 +848,7 @@
 
     <div class="max-w-2xl mb-16 fade-in">
       <span class="inline-block px-3 py-1 bg-surface-container-highest text-on-surface-variant font-label text-xs rounded-sm mb-5 tracking-widest uppercase">Client Results</span>
-      <h2 class="font-headline text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9]">
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-on-surface leading-[0.9]">
         Real People.<br/>Real Data.
       </h2>
     </div>
@@ -823,7 +865,7 @@
           <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1">star</span>
         </div>
         <p class="font-body text-on-surface-variant leading-relaxed text-sm flex-grow">
-          "I'd been going to the gym for two years and barely changed. In 12 weeks with Sean I lost 9kg and finally understood why what I'd been doing wasn't working. The science-backed approach completely changed how I think about training."
+          "Two years in the gym and nothing to show for it. In 12 weeks with Sean I lost 9kg and finally understood why what I'd been doing wasn't working. The science-backed approach completely changed how I think about training."
         </p>
         <div class="flex items-center gap-4 pt-4 border-t border-outline-variant/10">
           <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-headline text-sm text-primary flex-shrink-0">MK</div>
@@ -904,17 +946,16 @@
     </h2>
 
     <p class="font-body text-xl text-on-surface-variant max-w-xl mx-auto leading-relaxed">
-      Stop guessing. Stop plateauing. Book a free 15-minute discovery call and let's
-      build the protocol your body actually needs.
+      Stop training blind. Book a free 15-minute call and find out what's actually holding you back.
     </p>
 
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a href="mailto:sean@nygrenperformance.com"
-         class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-bold rounded-full px-10 py-5 hover:opacity-90 transition-opacity tracking-widest uppercase glow-blue">
+         class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-label text-sm font-bold rounded-full px-10 py-5 hover:brightness-110 hover:shadow-lg hover:shadow-primary/20 transition-all duration-200 tracking-widest uppercase glow-blue">
         Book a Free Consultation
       </a>
       <a href="#calculator"
-         class="border border-outline-variant/25 text-on-surface-variant rounded-full px-10 py-5 font-label text-sm hover:bg-surface-container hover:text-on-surface transition-colors tracking-widest uppercase">
+         class="border border-outline-variant/25 text-on-surface-variant rounded-full px-10 py-5 font-label text-sm hover:bg-surface-container hover:text-on-surface hover:border-primary/30 transition-all duration-200 tracking-widest uppercase">
         Try the Calculator
       </a>
     </div>
@@ -940,7 +981,7 @@
       <a href="#calculator"  class="hover:text-primary transition-colors">Calculator</a>
       <a href="#results"     class="hover:text-primary transition-colors">Results</a>
       <a href="#contact"     class="hover:text-primary transition-colors">Contact</a>
-      <a href="https://instagram.com" class="hover:text-primary transition-colors">Instagram</a>
+      <a href="https://instagram.com/seannygrenpt" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Instagram</a>
     </div>
     <div class="font-label text-xs text-outline/50 uppercase tracking-widest">
       © 2026 Sean Nygren. All Rights Reserved.
@@ -1045,7 +1086,7 @@ function runCalculator() {
     if (!age    || age < 16 || age > 80)        fields.push('a valid age (16–80)');
     if (!weightKg || weightKg < 30)              fields.push('a valid weight');
     if (!heightCm || heightCm < 100)             fields.push('a valid height');
-    alert('Please enter ' + fields.join(', ') + '.');
+    showCalcError('Please enter ' + fields.join(', ') + '.');
     return;
   }
 
@@ -1126,6 +1167,17 @@ function runCalculator() {
     document.getElementById('bar-carbs').style.width   = Math.round((carbsG   * 4 / total) * 100) + '%';
     document.getElementById('bar-fat').style.width     = Math.round((fatG     * 9 / total) * 100) + '%';
   }, 120);
+}
+
+// ─── Inline calc error ───────────────────────
+function showCalcError(msg) {
+  const existing = document.querySelector('.calc-error');
+  if (existing) existing.remove();
+  const el = document.createElement('div');
+  el.className = 'calc-error';
+  el.textContent = msg;
+  document.querySelector('#calculator .bg-surface-container')?.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3500);
 }
 
 // ─── Scroll-triggered fade-in ─────────────────
